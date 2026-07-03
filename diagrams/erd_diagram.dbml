@@ -1,0 +1,71 @@
+Table departments {
+  department_id integer [primary key]
+  department_name varchar(100) [not null, unique]
+  description text
+}
+
+Table employees {
+  employee_id integer [primary key]
+  full_name varchar(100) [not null]
+  position varchar(100) [not null]
+  department_id integer [not null]
+  email varchar(150)
+  created_at timestamp
+}
+
+Table it_staff {
+  it_staff_id integer [primary key]
+  full_name varchar(100) [not null]
+  position varchar(100) [not null]
+  email varchar(150)
+  created_at timestamp
+}
+
+Table systems {
+  system_id integer [primary key]
+  system_name varchar(100) [not null, unique]
+  system_type varchar(100) [not null]
+  description text
+}
+
+Table tickets {
+  ticket_id integer [primary key]
+  title varchar(200) [not null]
+  description text [not null]
+  status varchar(30) [not null]
+  priority varchar(30) [not null]
+  employee_id integer [not null]
+  department_id integer [not null]
+  system_id integer [not null]
+  assigned_to integer
+  created_at timestamp
+  updated_at timestamp
+  resolved_at timestamp
+}
+
+Table ticket_comments {
+  comment_id integer [primary key]
+  ticket_id integer [not null]
+  author_name varchar(100) [not null]
+  comment_text text [not null]
+  created_at timestamp
+}
+
+Table ticket_history {
+  history_id integer [primary key]
+  ticket_id integer [not null]
+  old_status varchar(30)
+  new_status varchar(30) [not null]
+  changed_by varchar(100) [not null]
+  changed_at timestamp
+}
+
+Ref: employees.department_id > departments.department_id
+
+Ref: tickets.employee_id > employees.employee_id
+Ref: tickets.department_id > departments.department_id
+Ref: tickets.system_id > systems.system_id
+Ref: tickets.assigned_to > it_staff.it_staff_id
+
+Ref: ticket_comments.ticket_id > tickets.ticket_id
+Ref: ticket_history.ticket_id > tickets.ticket_id
